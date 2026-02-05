@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валентинка ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            border: 3px solid #ff6b8b;
+        }
+
+        h1 {
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 0 #ffe0e6;
+        }
+
+        .image-container {
+            margin: 25px auto;
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 5px solid #ff6b8b;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .valentine-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .valentine-image:hover {
+            transform: scale(1.05);
+        }
+
+        .question {
+            font-size: 1.8rem;
+            color: #d44d7a;
+            margin: 25px 0;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            min-width: 140px;
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes {
+            background: linear-gradient(to right, #ff6b8b, #ff8e53);
+            color: white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 107, 139, 0.4);
+        }
+
+        .btn-no {
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            position: absolute; /* Делаем кнопку "Нет" абсолютной для движения */
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: 2.5rem;
+            color: #ff4081;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 1s;
+            min-height: 60px;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b8b;
+            opacity: 0.7;
+            animation: float 5s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .question {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.3rem;
+                min-width: 120px;
+            }
+
+            .buttons {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="heartsContainer"></div>
+
+    <div class="container">
+        <h1>❤️ Будешь моей Валентинкой!? ❤️</h1>
+
+       <div class="image-container">
+    <!-- Ваша гифка -->
+    <img src="https://media1.tenor.com/m/iTdKvUQlVrIAAAAd/minon.gif"
+         alt="Valentine's Day" class="valentine-image">
+       </div>
+
+        <p class="question"></p>
+
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">ДА!</button>
+            <!-- Кнопка "Нет" будет двигаться, поэтому её позиция управляется JavaScript -->
+        </div>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        // Создаём плавающие сердечки
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 30;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Создаём убегающую кнопку "Нет"
+        function createNoButton() {
+            const buttonsContainer = document.querySelector('.buttons');
+            const noBtn = document.createElement('button');
+            noBtn.classList.add('btn', 'btn-no');
+            noBtn.id = 'noBtn';
+            noBtn.textContent = 'Нет';
+            buttonsContainer.appendChild(noBtn);
+
+            // Начальная позиция (рядом с кнопкой "Да")
+            const yesBtn = document.getElementById('yesBtn');
+            const yesBtnRect = yesBtn.getBoundingClientRect();
+            noBtn.style.left = (yesBtnRect.width + 50) + 'px';
+            noBtn.style.top = '0px';
+
+            return noBtn;
+        }
+
+        // Двигаем кнопку "Нет" при наведении и клике
+        function moveButton(button) {
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = button.getBoundingClientRect();
+
+            // Максимальные координаты внутри контейнера
+            const maxX = containerRect.width - buttonRect.width - 20;
+            const maxY = containerRect.height - buttonRect.height - 20;
+
+            // Случайные новые координаты
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+
+            // Меняем цвет для разнообразия
+            const colors = [
+                'linear-gradient(to right, #36d1dc, #5b86e5)',
+                'linear-gradient(to right, #ff5e62, #ff9966)',
+                'linear-gradient(to right, #7b4397, #dc2430)',
+                'linear-gradient(to right, #11998e, #38ef7d)',
+                'linear-gradient(to right, #ff0099, #493240)'
+            ];
+            button.style.background = colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Обработчик для кнопки "Да"
+        function setupYesButton() {
+            const yesBtn = document.getElementById('yesBtn');
+            const message = document.getElementById('message');
+
+            yesBtn.addEventListener('click', function() {
+                message.textContent = "Я тебя люблю ❤️❤️❤️";
+                message.style.opacity = 1;
+
+                // Убираем кнопку "Нет"
+                const noBtn = document.getElementById('noBtn');
+                if (noBtn) {
+                    noBtn.style.display = 'none';
+                }
+
+                // Делаем кнопку "Да" особенной
+                yesBtn.style.transform = 'scale(1.3)';
+                yesBtn.style.background = 'linear-gradient(to right, #00b09b, #96c93d)';
+                yesBtn.textContent = 'Я так рад!';
+
+                // Добавляем больше сердечек
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '❤';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                        heart.style.animationDuration = '3s';
+                        document.getElementById('heartsContainer').appendChild(heart);
+
+                        // Удаляем сердечко после анимации
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 3000);
+                    }, i * 100);
+                }
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            const noBtn = createNoButton();
+            setupYesButton();
+
+            // Движение кнопки "Нет" при наведении
+            noBtn.addEventListener('mouseover', function() {
+                moveButton(noBtn);
+            });
+
+            // Движение кнопки "Нет" при клике
+            noBtn.addEventListener('click', function() {
+                moveButton(noBtn);
+
+                // Меняем текст иногда
+                const texts = ['Нет', 'Точно нет?', 'А если подумать?', 'Ну пожалуйста!', 'Ты уверен(а)?', 'Последний шанс!'];
+                const randomText = texts[Math.floor(Math.random() * texts.length)];
+                noBtn.textContent = randomText;
+            });
+
+            // Также двигаем кнопку периодически, чтобы было сложнее
+            setInterval(() => {
+                // 20% шанс что кнопка переместится сама
+                if (Math.random() < 0.2) {
+                    moveButton(noBtn);
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
